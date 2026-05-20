@@ -13,7 +13,7 @@ public class ModTag {
     public static final ModTag LIBRARY     = register("library",     "Library",     0xAAAAAA);
 
     private final String id;
-    private final String displayName;
+    private String displayName;
     private int color;
 
     public ModTag(String id, String displayName, int color) {
@@ -28,8 +28,6 @@ public class ModTag {
         return tag;
     }
 
-    // New tags get a color derived from their ID hash so they look distinct out of the box,
-    // even before the user assigns a color in config.
     public static ModTag getOrCreate(String id) {
         return REGISTRY.computeIfAbsent(id, k -> new ModTag(k, capitalize(k), generateColor(k)));
     }
@@ -48,6 +46,12 @@ public class ModTag {
 
     public String getDisplayName() {
         return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        if (displayName != null && !displayName.isBlank()) {
+            this.displayName = displayName;
+        }
     }
 
     public int getColor() {
@@ -78,8 +82,6 @@ public class ModTag {
         return sb.toString();
     }
 
-    // Skipping AWT's Color.HSBtoRGB — it pulls in the full AWT stack which explodes on headless servers.
-    // The sat/bri ranges are clamped to keep text readable against the dark badge background.
     private static int generateColor(String id) {
         int hash = id.hashCode();
         float hue = ((hash & 0xFFFF) % 360) / 360.0f;

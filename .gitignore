@@ -21,3 +21,4 @@ Thumbs.db
 # Other
 *.out
 build_out.txt
+scripts/

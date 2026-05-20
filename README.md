@@ -13,7 +13,7 @@
 
 ## Features
 
-- **Tag Badges** - Coloured inline badges drawn next to every mod name,.
+- **Tag Badges** - Coloured inline badges drawn next to every mod name.
 - **Tag Filtering** - A toggle-button filter bar above the mod list. Click to show only matching mods.
 - **Favourites** - Favorite your mods! Easily filter between favorites and non-favorites.
 - **Profiles** - Supports multiple configurations that you can switch between.
@@ -62,7 +62,8 @@ Tags and the mods they apply to are stored in `config/mod_menu_filter.json`. A b
     // define a completely new tag
     "rendering": {
       "displayName": "Rendering",
-      "color": 9699609
+      "color": 9699609,
+      "mods": ["iris"]
     }
   },
   "hiddenTags": ["library"],

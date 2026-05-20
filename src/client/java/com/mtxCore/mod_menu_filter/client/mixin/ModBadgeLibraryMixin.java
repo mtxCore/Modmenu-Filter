@@ -10,14 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Intercepts getBadges() to dynamically add or remove the LIBRARY badge
- * based on our library tags, so Mod Menu's native "Hide Libraries" toggle
- * respects our tag database.
- */
 @Mixin(targets = {
-    "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
-    "com.terraformersmc.modmenu.util.mod.quilt.QuiltMod"
+    "com.terraformersmc.modmenu.util.mod.fabric.FabricMod"
 })
 public abstract class ModBadgeLibraryMixin {
 
@@ -41,7 +35,6 @@ public abstract class ModBadgeLibraryMixin {
                 cir.setReturnValue(newBadges);
             }
         } catch (Exception e) {
-            // Don't let a broken tag lookup corrupt the badge set; native behaviour remains.
         }
     }
 }
