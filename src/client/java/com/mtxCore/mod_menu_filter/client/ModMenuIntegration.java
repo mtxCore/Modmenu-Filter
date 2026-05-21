@@ -142,6 +142,17 @@ public class ModMenuIntegration implements ModMenuApi {
                            .withStyle(ChatFormatting.GRAY))
                      .build());
 
+    cat.addEntry(
+        eb.startBooleanToggle(
+              Component.translatable(
+                  "option.mod_menu_filter.match_all_tag_filters"),
+              ConfigManager.matchAllTagFilters)
+            .setDefaultValue(false)
+            .setTooltip(Component.translatable(
+                "tooltip.mod_menu_filter.match_all_tag_filters"))
+            .setSaveConsumer(v -> ConfigManager.matchAllTagFilters = v)
+            .build());
+
     for (Map.Entry<String, ModTag> entry : ModTag.getAll().entrySet()) {
       String tagId = entry.getKey();
       ModTag tag = entry.getValue();

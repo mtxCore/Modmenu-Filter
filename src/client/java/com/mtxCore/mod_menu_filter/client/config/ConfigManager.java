@@ -23,6 +23,7 @@ public class ConfigManager {
   public static boolean autoHideLibraries = false;
   public static boolean dependencyProtection = true;
   public static boolean compactBadges = false;
+  public static boolean matchAllTagFilters = false;
 
   public static final java.util.Set<String> activeTagFilters =
       new java.util.HashSet<>();
@@ -41,8 +42,9 @@ public class ConfigManager {
   // Only remove IDs we wrote last time, so a user's own Mod Menu hidden list
   // stays theirs.
   public static List<String> lastSyncedHiddenMods = new ArrayList<>();
+  private static boolean migrateLegacySyncedHiddenMods = false;
 
-  @SuppressWarnings("unused") // Im so sick of the IDE complaining
+  @SuppressWarnings("unused")
   public static void load() {
     File file = CONFIG_PATH.toFile();
     if (!file.exists()) {
@@ -71,6 +73,15 @@ public class ConfigManager {
     TagDatabase.applyOverrides(tagOverrides);
     TagDatabase.applyCustomTags(customTags);
     TagDatabase.applyTagColors(tagColors);
+
+    if (migrateLegacySyncedHiddenMods) {
+      lastSyncedHiddenMods = computeAllHiddenMods()
+                                 .stream()
+                                 .sorted()
+                                 .collect(Collectors.toCollection(ArrayList::new));
+      migrateLegacySyncedHiddenMods = false;
+      writeConfigFile();
+    }
   }
 
   public static void save() {
@@ -95,6 +106,7 @@ public class ConfigManager {
     data.autoHideLibraries = autoHideLibraries;
     data.dependencyProtection = dependencyProtection;
     data.compactBadges = compactBadges;
+    data.matchAllTagFilters = matchAllTagFilters;
     data.hiddenMods = hiddenMods.toArray(new String[0]);
     data.favoriteMods = favoriteMods.toArray(new String[0]);
     data.hiddenTags = hiddenTags.toArray(new String[0]);
@@ -200,6 +212,7 @@ public class ConfigManager {
     p.hiddenTags = new ArrayList<>(hiddenTags);
     p.favoriteMods = new ArrayList<>(favoriteMods);
     p.autoHideLibraries = autoHideLibraries;
+    p.matchAllTagFilters = matchAllTagFilters;
     profiles.put(name, p);
     save();
   }
@@ -218,9 +231,11 @@ public class ConfigManager {
       return;
     ProfileData p = profiles.get(normalized);
     if (p == null) {
-      // "default" can be active without having a stored profile entry.
-      activeProfile = normalized;
-      save();
+      if ("default".equals(normalized)) {
+        loadDefaultProfileSettings();
+        activeProfile = "default";
+        save();
+      }
       return;
     }
     hiddenMods = new ArrayList<>(
@@ -230,6 +245,7 @@ public class ConfigManager {
     favoriteMods = new ArrayList<>(
         p.favoriteMods != null ? p.favoriteMods : Collections.emptyList());
     autoHideLibraries = p.autoHideLibraries;
+    matchAllTagFilters = p.matchAllTagFilters;
     activeProfile = normalized;
     save();
   }
@@ -238,9 +254,26 @@ public class ConfigManager {
     if ("default".equals(name))
       return;
     profiles.remove(name);
-    if (activeProfile.equals(name))
-      activeProfile = "default";
+    if (activeProfile.equals(name)) {
+      loadProfile("default");
+      return;
+    }
     save();
+  }
+
+  private static void loadDefaultProfileSettings() {
+    ProfileData p = profiles.get("default");
+    hiddenMods = new ArrayList<>(
+        p != null && p.hiddenMods != null ? p.hiddenMods
+                                          : Collections.emptyList());
+    hiddenTags = new ArrayList<>(
+        p != null && p.hiddenTags != null ? p.hiddenTags
+                                          : Collections.emptyList());
+    favoriteMods = new ArrayList<>(
+        p != null && p.favoriteMods != null ? p.favoriteMods
+                                            : Collections.emptyList());
+    autoHideLibraries = p != null && p.autoHideLibraries;
+    matchAllTagFilters = p != null && p.matchAllTagFilters;
   }
 
   private static @org.jetbrains.annotations.
@@ -287,6 +320,7 @@ public class ConfigManager {
     autoHideLibraries = false;
     dependencyProtection = true;
     compactBadges = false;
+    matchAllTagFilters = false;
     hiddenMods = new ArrayList<>();
     favoriteMods = new ArrayList<>();
     hiddenTags = new ArrayList<>();
@@ -297,15 +331,20 @@ public class ConfigManager {
     activeProfile = "default";
     profiles = new HashMap<>();
     lastSyncedHiddenMods = new ArrayList<>();
+    migrateLegacySyncedHiddenMods = false;
   }
 
   private static void applyFromData(ConfigData d) {
+    migrateLegacySyncedHiddenMods =
+        (d.configVersion == null || d.configVersion < CONFIG_VERSION) &&
+        d.lastSyncedHiddenMods == null && d.syncWithModMenu;
     filterEnabled = d.filterEnabled;
     syncWithModMenu = d.syncWithModMenu;
     showTagBadges = d.showTagBadges;
     autoHideLibraries = d.autoHideLibraries;
     dependencyProtection = d.dependencyProtection;
     compactBadges = d.compactBadges;
+    matchAllTagFilters = d.matchAllTagFilters;
     hiddenMods = d.hiddenMods != null
                      ? new ArrayList<>(Arrays.asList(d.hiddenMods))
                      : new ArrayList<>();
@@ -333,13 +372,14 @@ public class ConfigManager {
   }
 
   static class ConfigData {
-    int configVersion = CONFIG_VERSION;
+    Integer configVersion;
     boolean filterEnabled = true;
     boolean syncWithModMenu = true;
     boolean showTagBadges = true;
     boolean autoHideLibraries = false;
     boolean dependencyProtection = true;
     boolean compactBadges = false;
+    boolean matchAllTagFilters = false;
 
     String[] hiddenMods;
     String[] favoriteMods;
@@ -377,5 +417,6 @@ public class ConfigManager {
     public List<String> hiddenTags = new ArrayList<>();
     public List<String> favoriteMods = new ArrayList<>();
     public boolean autoHideLibraries = false;
+    public boolean matchAllTagFilters = false;
   }
 }

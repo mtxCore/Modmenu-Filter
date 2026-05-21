@@ -6,6 +6,7 @@ import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModSearch;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -28,16 +29,23 @@ public class ModListFilterMixin {
             List<Mod> filtered = new ArrayList<>();
             for (Mod mod : cir.getReturnValue()) {
                 String modId = mod.getId();
-                for (String tagId : active) {
-                    boolean matches;
-                    if ("favorites".equals(tagId)) {
-                        matches = ConfigManager.isModFavorite(modId);
-                    } else {
-                        matches = TagDatabase.hasTag(modId, tagId);
+                if (ConfigManager.matchAllTagFilters) {
+                    boolean matchesAll = true;
+                    for (String tagId : active) {
+                        if (!modMenuFilter$matchesFilter(modId, tagId)) {
+                            matchesAll = false;
+                            break;
+                        }
                     }
-                    if (matches) {
+                    if (matchesAll) {
                         filtered.add(mod);
-                        break;
+                    }
+                } else {
+                    for (String tagId : active) {
+                        if (modMenuFilter$matchesFilter(modId, tagId)) {
+                            filtered.add(mod);
+                            break;
+                        }
                     }
                 }
             }
@@ -45,5 +53,13 @@ public class ModListFilterMixin {
         } catch (Exception e) {
             // Leave Mod Menu's own search result alone if our extra filter path breaks.
         }
+    }
+
+    @Unique
+    private static boolean modMenuFilter$matchesFilter(String modId, String tagId) {
+        if ("favorites".equals(tagId)) {
+            return ConfigManager.isModFavorite(modId);
+        }
+        return TagDatabase.hasTag(modId, tagId);
     }
 }

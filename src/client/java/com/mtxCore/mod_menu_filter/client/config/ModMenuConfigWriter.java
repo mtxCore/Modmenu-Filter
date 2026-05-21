@@ -50,7 +50,7 @@ public class ModMenuConfigWriter {
     }
   }
 
-  @SuppressWarnings({"null", "unused"}) // Tell the fucking IDE to shutup
+  @SuppressWarnings({"null", "unused"})
   public static void writeHiddenMods(Collection<String> hiddenMods) {
     File file = MODMENU_CONFIG.toFile();
     @org.jetbrains.annotations.Nullable JsonObject config = null;
