@@ -15,9 +15,8 @@
 
 - **Tag Badges** - Coloured inline badges drawn next to every mod name.
 - **Tag Filtering** - A toggle-button filter bar above the mod list. Click to show matching mods, with optional all-selected-tags matching for narrow searches.
-- **Favourites** - Favorite your mods! Easily filter between favorites and non-favorites.
+- **Favorites** - Favorite your mods! Easily filter between favorites and non-favorites.
 - **Profiles** - Supports multiple configurations that you can switch between.
-- **Zero Performance Impact** - Lightweight logic that runs only when the list is rendered.
 
 ---
 
