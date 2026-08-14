@@ -91,14 +91,14 @@ The mod ID is shown in Mod Menu's detail panel, or in the mod's own `fabric.mod.
 git clone https://github.com/mtxCore/Modmenu-Filter.git
 cd Modmenu-Filter
 
-# Build all supported Minecraft versions (Stonecutter multi-version)
-./gradlew build
+# Build all supported Minecraft versions
+./gradlew buildAll
 
 # Build only the latest version
-./gradlew :1.21.11:build
+./gradlew build -Pmc=26.2
 ```
 
-Output JARs are placed in `versions/<mc_version>/build/libs/`.
+Output JARs are placed in `build/libs/`.
 
 > The first build downloads Minecraft mappings and mod dependencies. Subsequent builds are much faster.
 

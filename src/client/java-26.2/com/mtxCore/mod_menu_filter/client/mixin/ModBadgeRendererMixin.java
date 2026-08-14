@@ -8,7 +8,7 @@ import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,8 +26,9 @@ public class ModBadgeRendererMixin {
 
   @SuppressWarnings({"null"})
   @Inject(method = "draw", at = @At("HEAD"), cancellable = true, require = 0)
-  private void modMenuFilter$replaceBadges(GuiGraphics drawContext, int mouseX,
-                                           int mouseY, CallbackInfo ci) {
+  private void modMenuFilter$replaceBadges(GuiGraphicsExtractor drawContext,
+                                           int mouseX, int mouseY,
+                                           CallbackInfo ci) {
     if (!ConfigManager.showTagBadges)
       return;
 
@@ -50,7 +51,7 @@ public class ModBadgeRendererMixin {
         String star = "\u2605";
         int starWidth = font.width(star);
         if (badgeX + starWidth < badgeMax) {
-          drawContext.drawString(font, star, badgeX, badgeY, 0xFFFFD700, true);
+          drawContext.text(font, star, badgeX, badgeY, 0xFFFFD700, true);
           badgeX += starWidth + 3;
         }
       }
@@ -89,14 +90,11 @@ public class ModBadgeRendererMixin {
                          badgeY + font.lineHeight, fillColor);
 
         int textX = (int)(badgeX + 1 + (totalW - textW) / 2.0f);
-        drawContext.drawString(font, label, textX, badgeY + 1, 0xFFCACACA,
-                               false);
+        drawContext.text(font, label, textX, badgeY + 1, 0xFFCACACA, false);
 
         badgeX += totalW + 3;
       }
-    } catch (Exception e) {
-      // Badge drawing is cosmetic; a bad tag should not take down the Mods
-      // screen.
+    } catch (Exception ignored) {
     }
   }
 
