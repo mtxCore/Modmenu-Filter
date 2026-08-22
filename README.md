@@ -24,17 +24,16 @@
 
 | Dependency | Notes |
 |---|---|
-| [Fabric Loader](https://fabricmc.net/use/) | `>= 0.18.4` |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | any |
-| [Mod Menu](https://modrinth.com/mod/modmenu) | any |
-| [Cloth Config](https://modrinth.com/mod/cloth-config) | any |
+| [Fabric Loader](https://fabricmc.net/use/) | Per-version minimum |
+| [Mod Menu](https://modrinth.com/mod/modmenu) | Per-version compatible range |
+| [Cloth Config](https://modrinth.com/mod/cloth-config) | Per-version compatible range |
 
 ---
 
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
-2. Drop **Mod Menu Filter**, **Fabric API**, **Mod Menu**, and **Cloth Config** into your `mods/` folder.
+2. Drop **Mod Menu Filter**, **Mod Menu**, and **Cloth Config** into your `mods/` folder.
 3. Launch the game - a default configuration is generated automatically on first run.
 
 ---
@@ -82,7 +81,8 @@ The mod ID is shown in Mod Menu's detail panel, or in the mod's own `fabric.mod.
 
 ### Prerequisites
 
-- JDK 21+
+- JDK 21 for Minecraft 1.19 through 1.21.11 builds
+- JDK 25 for Minecraft 26.x builds
 - Git
 
 ### Steps
@@ -96,6 +96,7 @@ cd Modmenu-Filter
 
 # Build only the latest version
 ./gradlew build -Pmc=26.2
+
 ```
 
 Output JARs are placed in `build/libs/`.

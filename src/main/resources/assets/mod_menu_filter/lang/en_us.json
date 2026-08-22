@@ -1,5 +1,6 @@
 {
   "title.mod_menu_filter.config": "Mod Menu Filter \u2014 Settings",
+  "title.mod_menu_filter.tag_picker": "Mod Menu Filter \u2014 Tag Picker",
 
   "category.mod_menu_filter.general":   "General",
   "category.mod_menu_filter.hidden":    "Hidden Mods",
@@ -7,6 +8,7 @@
   "category.mod_menu_filter.favorites": "Favourites",
   "category.mod_menu_filter.profiles":  "Profiles",
   "category.mod_menu_filter.advanced":  "Advanced & Stats",
+  "category.mod_menu_filter.tag_picker": "Visible Mod Tags",
 
   "option.mod_menu_filter.enabled":        "Enable Filter",
   "option.mod_menu_filter.sync":           "Sync with Mod Menu",
@@ -25,6 +27,12 @@
   "option.mod_menu_filter.create_profile": "Create Profile From Current Settings",
   "option.mod_menu_filter.save_profile":   "Save Active Profile",
   "option.mod_menu_filter.delete_profile": "Delete Active Profile",
+  "option.mod_menu_filter.filter_favorites": "Favorites Only",
+  "option.mod_menu_filter.clear_tag_filters": "Clear All Tag Filters",
+
+  "button.mod_menu_filter.tags_all":       "Tags: All Mods...",
+  "button.mod_menu_filter.tags_favorites": "Tags: Favorites...",
+  "button.mod_menu_filter.tags_selected":  "Tags: %s Selected...",
 
   "tooltip.mod_menu_filter.enabled":        "Master toggle for all filtering. When disabled every mod is visible.",
   "tooltip.mod_menu_filter.sync":           "Write hidden mods into Mod Menu's own config for full native compatibility.",
@@ -43,6 +51,8 @@
   "tooltip.mod_menu_filter.create_profile": "Turn on and save to create or replace this named profile.",
   "tooltip.mod_menu_filter.save_profile":   "Turn on and save to overwrite the active profile with the current settings.",
   "tooltip.mod_menu_filter.delete_profile": "Turn on and save to delete the active profile. The default profile cannot be deleted.",
+  "tooltip.mod_menu_filter.filter_tag":     "Show mods in this category (%s known mods).",
+  "tooltip.mod_menu_filter.clear_tag_filters": "Turn on and save to remove every active tag filter.",
 
   "text.mod_menu_filter.hidden_info":        "Add mod IDs below to hide them from Mod Menu. Changes are synced to Mod Menu's own hidden_mods config on save.",
   "text.mod_menu_filter.tags_info":          "Toggle entire categories on or off. Expand a tag to see its colour and which of your installed mods it covers.",

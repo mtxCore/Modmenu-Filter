@@ -24,10 +24,9 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "fabric-api": "*",
+    "fabricloader": "${loader_range}",
     "minecraft": "${minecraft_version}",
-    "modmenu": "*",
-    "cloth-config": "*"
+    "modmenu": "${modmenu_range}",
+    "cloth-config": "${cloth_range}"
   }
 }

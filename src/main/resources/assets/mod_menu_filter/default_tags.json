@@ -159,7 +159,10 @@
     "xenon",
     "xxlpackets",
     "ysns",
-    "zfastnoise"
+    "zfastnoise",
+    "bettergrass",
+    "cubes-without-borders",
+    "sodiumextras"
   ],
   "gameplay": [
     "abnormals_delight",
@@ -1172,7 +1175,18 @@
     "yosbr",
     "yungsmenutweaks",
     "zoomify",
-    "zume"
+    "zume",
+    "advancementplaques",
+    "bettergrass",
+    "cubes-without-borders",
+    "drippyloadingscreen",
+    "euphoria_patcher",
+    "fabricskyboxes",
+    "gammautils",
+    "jecharacters",
+    "rebind_narrator",
+    "sodiumextras",
+    "xaeroplus"
   ],
   "library": [
     "accessories",
@@ -1371,7 +1385,11 @@
     "walksylib",
     "wover",
     "yacl",
-    "yet_another_config_lib_v3"
+    "yet_another_config_lib_v3",
+    "fusion",
+    "prickle",
+    "puzzle",
+    "supermartijn642configlib"
   ],
   "adventure": [
     "abnormals_delight",
@@ -1706,7 +1724,9 @@
     "yungscavebiomes",
     "yungsextras",
     "zamega",
-    "zombieawareness"
+    "zombieawareness",
+    "advancementplaques",
+    "xaeroplus"
   ],
   "cursed": [
     "accessories_compat_layer",
@@ -2065,7 +2085,12 @@
     "yungsbridges",
     "yungscavebiomes",
     "yungsextras",
-    "yungsmenutweaks"
+    "yungsmenutweaks",
+    "bettergrass",
+    "drippyloadingscreen",
+    "euphoria_patcher",
+    "fabricskyboxes",
+    "fusion"
   ],
   "economy": [
     "bountiful",
@@ -2598,7 +2623,8 @@
     "xercamusic",
     "xercapaint",
     "yungsmenutweaks",
-    "zombieawareness"
+    "zombieawareness",
+    "advancementplaques"
   ],
   "magic": [
     "botania",
@@ -2715,7 +2741,8 @@
     "worldedit",
     "worldplaytime",
     "yet_another_config_lib_v3",
-    "ysns"
+    "ysns",
+    "rebind_narrator"
   ],
   "minigame": [
     "cobbleloots",
@@ -2977,7 +3004,8 @@
     "sliceanddice",
     "tconstruct",
     "trashcans",
-    "variantcraftingtables"
+    "variantcraftingtables",
+    "euphoria_patcher"
   ],
   "transportation": [
     "automobility",
@@ -3010,7 +3038,8 @@
     "waystones",
     "xaerominimap",
     "xaeroworldmap",
-    "xaerozoomout"
+    "xaerozoomout",
+    "xaeroplus"
   ],
   "worldgen": [
     "abridged",

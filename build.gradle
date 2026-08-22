@@ -12,19 +12,31 @@ plugins {
 }
 
 def versions = [
-    "1.21.1":  [fabricApi: "0.116.15+1.21.1",  modmenu: "11.0.4", cloth: "15.0.140",  java: 21],
-    "1.21.2":  [fabricApi: "0.106.1+1.21.2",   modmenu: "12.0.1", cloth: "16.0.143",  java: 21],
-    "1.21.3":  [fabricApi: "0.114.1+1.21.3",   modmenu: "12.0.1", cloth: "16.0.143",  java: 21],
-    "1.21.4":  [fabricApi: "0.119.4+1.21.4",   modmenu: "13.0.4", cloth: "17.0.144",  java: 21],
-    "1.21.5":  [fabricApi: "0.128.2+1.21.5",   modmenu: "14.0.2", cloth: "18.0.145",  java: 21],
-    "1.21.6":  [fabricApi: "0.128.2+1.21.6",   modmenu: "15.0.2", cloth: "19.0.147",  java: 21],
-    "1.21.7":  [fabricApi: "0.129.0+1.21.7",   modmenu: "15.0.2", cloth: "19.0.147",  java: 21],
-    "1.21.8":  [fabricApi: "0.136.1+1.21.8",   modmenu: "15.0.2", cloth: "19.0.147",  java: 21],
-    "1.21.9":  [fabricApi: "0.134.1+1.21.9",   modmenu: "16.0.1", cloth: "20.0.149",  java: 21],
-    "1.21.10": [fabricApi: "0.138.4+1.21.10",  modmenu: "16.0.1", cloth: "20.0.149",  java: 21],
-    "1.21.11": [fabricApi: "0.141.6+1.21.11",  modmenu: "17.0.0", cloth: "21.11.153", java: 21],
-    "26.1.2":  [fabricApi: "0.155.2+26.1.2",   modmenu: "18.0.0", cloth: "26.1.154",  java: 25, nonObfuscated: true],
-    "26.2":    [fabricApi: "0.157.0+26.2",     modmenu: "20.0.1", cloth: "26.2.155",  java: 25, nonObfuscated: true]
+    "1.19":    [modmenu: "4.0.4",  modmenuRange: ">=4.0.0 <4.1",  cloth: "8.3.134",  clothRange: ">=7.0.69 <9",     loaderRange: ">=0.14.9", java: 17],
+    "1.19.1":  [modmenu: "4.0.5",  modmenuRange: ">=4.0.5 <4.1",  cloth: "8.3.134",  clothRange: ">=8.0.75 <9",     loaderRange: ">=0.14.9", java: 17],
+    "1.19.2":  [modmenu: "4.1.2",  modmenuRange: ">=4.0.6 <5",    cloth: "8.3.134",  clothRange: ">=8.0.75 <9",     loaderRange: ">=0.14.9", java: 17],
+    "1.19.3":  [modmenu: "5.1.0",  modmenuRange: ">=5.0.0 <6",    cloth: "9.1.104",  clothRange: ">=9.0.94 <10",    loaderRange: ">=0.14.11", java: 17],
+    "1.19.4":  [modmenu: "6.3.1",  modmenuRange: ">=6.1.0 <7",    cloth: "10.1.135", clothRange: ">=10.0.96 <11",   loaderRange: ">=0.14.17", java: 17],
+    "1.20":    [modmenu: "7.0.1",  modmenuRange: ">=7.0.0 <8",    cloth: "11.1.136", clothRange: ">=11.0.99 <12",   loaderRange: ">=0.14.21", java: 17],
+    "1.20.1":  [modmenu: "7.2.2",  modmenuRange: ">=7.0.1 <8",    cloth: "11.1.136", clothRange: ">=11.0.99 <12",   loaderRange: ">=0.14.21", java: 17],
+    "1.20.2":  [modmenu: "8.0.1",  modmenuRange: ">=8.0.0 <9",    cloth: "12.0.137", clothRange: ">=12.0.108 <13",  loaderRange: ">=0.14.22", java: 17],
+    "1.20.3":  [modmenu: "9.0.0",  modmenuRange: ">=9.0.0 <10",   cloth: "13.0.138", clothRange: ">=13.0.112 <14",  loaderRange: ">=0.15.0", java: 17],
+    "1.20.4":  [modmenu: "9.2.0",  modmenuRange: ">=9.0.0 <10",   cloth: "13.0.138", clothRange: ">=13.0.112 <14",  loaderRange: ">=0.15.0", java: 17],
+    "1.20.5":  [modmenu: "10.0.0", modmenuRange: ">=10.0.0 <11",  cloth: "14.0.139", clothRange: ">=14.0.126 <15",  loaderRange: ">=0.15.10", java: 21],
+    "1.20.6":  [modmenu: "10.0.0", modmenuRange: ">=10.0.0 <11",  cloth: "14.0.139", clothRange: ">=14.0.126 <15",  loaderRange: ">=0.15.10", java: 21],
+    "1.21.1":  [modmenu: "11.0.4", modmenuRange: ">=11.0.4 <12",  cloth: "15.0.140", clothRange: ">=15.0.140 <16",  loaderRange: ">=0.16.9", java: 21],
+    "1.21.2":  [modmenu: "12.0.1", modmenuRange: ">=12.0.1 <13",  cloth: "16.0.143", clothRange: ">=16.0.143 <17",  loaderRange: ">=0.16.9", java: 21],
+    "1.21.3":  [modmenu: "12.0.1", modmenuRange: ">=12.0.1 <13",  cloth: "16.0.143", clothRange: ">=16.0.143 <17",  loaderRange: ">=0.16.9", java: 21],
+    "1.21.4":  [modmenu: "13.0.4", modmenuRange: ">=13.0.4 <14",  cloth: "17.0.144", clothRange: ">=17.0.144 <18",  loaderRange: ">=0.16.9", java: 21],
+    "1.21.5":  [modmenu: "14.0.2", modmenuRange: ">=14.0.2 <15",  cloth: "18.0.145", clothRange: ">=18.0.145 <19",  loaderRange: ">=0.16.10", java: 21],
+    "1.21.6":  [modmenu: "15.0.2", modmenuRange: ">=15.0.2 <16",  cloth: "19.0.147", clothRange: ">=19.0.147 <20",  loaderRange: ">=0.16.14", java: 21],
+    "1.21.7":  [modmenu: "15.0.2", modmenuRange: ">=15.0.2 <16",  cloth: "19.0.147", clothRange: ">=19.0.147 <20",  loaderRange: ">=0.16.14", java: 21],
+    "1.21.8":  [modmenu: "15.0.2", modmenuRange: ">=15.0.2 <16",  cloth: "19.0.147", clothRange: ">=19.0.147 <20",  loaderRange: ">=0.16.14", java: 21],
+    "1.21.9":  [modmenu: "16.0.1", modmenuRange: ">=16.0.1 <17",  cloth: "20.0.149", clothRange: ">=20.0.149 <21",  loaderRange: ">=0.17.2", java: 21],
+    "1.21.10": [modmenu: "16.0.1", modmenuRange: ">=16.0.1 <17",  cloth: "20.0.149", clothRange: ">=20.0.149 <21",  loaderRange: ">=0.17.2", java: 21],
+    "1.21.11": [modmenu: "17.0.0", modmenuRange: ">=17.0.0 <18",  cloth: "21.11.153", clothRange: ">=21.11.153 <22", loaderRange: ">=0.18.4", java: 21],
+    "26.1.2":  [modmenu: "18.0.0", modmenuRange: ">=18.0.0 <19",  cloth: "26.1.154",  clothRange: ">=26.1.154 <26.2", loaderRange: ">=0.18.4", java: 25, nonObfuscated: true],
+    "26.2":    [modmenu: "20.0.1", modmenuRange: ">=20.0.1 <21",  cloth: "26.2.155",  clothRange: ">=26.2.155 <26.3", loaderRange: ">=0.19.3", java: 25, nonObfuscated: true]
 ]
 
 def targetMc = findProperty("mc") ?: gradle.ext.defaultMc
@@ -36,6 +48,8 @@ if (!versions.containsKey(targetMc)) {
 
 def v = versions[targetMc]
 def isNonObfuscated = v.nonObfuscated ?: false
+def compileModMenu = findProperty("modmenuVersion") ?: v.modmenu
+def compileCloth = findProperty("clothVersion") ?: v.cloth
 apply plugin: isNonObfuscated ? "net.fabricmc.fabric-loom" : "net.fabricmc.fabric-loom-remap"
 
 version = "${mod_version}+mc${targetMc}"
@@ -55,14 +69,26 @@ loom {
     }
 }
 
+def is119 = targetMc == "1.19" || targetMc.startsWith("1.19.")
+def isEarly119 = targetMc in ["1.19", "1.19.1", "1.19.2"]
+def usesLegacyModMenuLayout = is119 || targetMc in ["1.20", "1.20.1", "1.20.2"]
+
 sourceSets.client.java.srcDir(
-    targetMc.startsWith("26.") ? "src/client/java-26.2" : "src/client/java-pre-26.2"
+    targetMc.startsWith("26.") ? "src/client/java-26.2" :
+        (is119 ? "src/client/java-1.19-render" : "src/client/java-pre-26.2")
+)
+sourceSets.client.java.srcDir(
+    isEarly119 ? "src/client/java-1.19-early-ui" :
+        (is119 ? "src/client/java-1.19-late-ui" :
+        (usesLegacyModMenuLayout ? "src/client/java-legacy-ui" : "src/client/java-modern-ui")
+        )
 )
 
 repositories {
     mavenCentral()
     maven { url = "https://maven.fabricmc.net/" }
     maven { url = "https://maven.shedaniel.me/" }
+    maven { url = "https://maven.nucleoid.xyz/" }
     exclusiveContent {
         forRepository {
             maven {
@@ -87,27 +113,43 @@ dependencies {
     }
 
     "${modConfig}" "net.fabricmc:fabric-loader:${loader_version}"
-    "${modConfig}" "net.fabricmc.fabric-api:fabric-api:${v.fabricApi}"
-    "${modConfig}" "com.terraformersmc:modmenu:${v.modmenu}"
-    "${modConfig}" "me.shedaniel.cloth:cloth-config-fabric:${v.cloth}"
+    "${modConfig}" "com.terraformersmc:modmenu:${compileModMenu}"
+    "${modConfig}" "me.shedaniel.cloth:cloth-config-fabric:${compileCloth}"
 }
 
 processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", targetMc
-    inputs.property "loader_version", loader_version
+    inputs.property "loader_range", v.loaderRange
+    inputs.property "modmenu_range", v.modmenuRange
+    inputs.property "cloth_range", v.clothRange
+    inputs.property "java_compatibility", "JAVA_${v.java}"
+    filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand(
             version: project.version,
             minecraft_version: targetMc,
-            loader_version: loader_version
+            loader_range: v.loaderRange,
+            modmenu_range: v.modmenuRange,
+            cloth_range: v.clothRange
         )
+    }
+
+}
+
+processClientResources {
+    inputs.property "java_compatibility", "JAVA_${v.java}"
+
+    filesMatching("mod_menu_filter.client.mixins.json") {
+        expand(java_compatibility: "JAVA_${v.java}")
     }
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(v.java)
+    if (v.java >= 21) {
+        toolchain.languageVersion = JavaLanguageVersion.of(v.java)
+    }
     withSourcesJar()
 }
 
