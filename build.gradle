@@ -80,7 +80,8 @@ sourceSets.client.java.srcDir(
 sourceSets.client.java.srcDir(
     isEarly119 ? "src/client/java-1.19-early-ui" :
         (is119 ? "src/client/java-1.19-late-ui" :
-        (usesLegacyModMenuLayout ? "src/client/java-legacy-ui" : "src/client/java-modern-ui")
+        (usesLegacyModMenuLayout ? "src/client/java-legacy-ui" :
+        (targetMc == "26.2" ? "src/client/java-26.2-ui" : "src/client/java-modern-ui"))
         )
 )
 
